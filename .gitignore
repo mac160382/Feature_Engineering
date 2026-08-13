@@ -1,0 +1,10 @@
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+docker.env
+docker-data/
+
+# Archivos generados por Python
+__pycache__/
+*.py[cod]

@@ -1,0 +1,31 @@
+services:
+  smart-retail-periodic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PYTHON_VERSION: "3.14"
+    image: smart-retail-periodic:local
+    container_name: smart-retail-periodic
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2h5m
+    environment:
+      SMARTRETAIL_ENV_FILE: /app/config/runtime.env
+    volumes:
+      - type: bind
+        source: ./docker.env
+        target: /app/config/runtime.env
+        read_only: true
+      - type: bind
+        source: ./docker-data
+        target: /SmartRetail
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    healthcheck:
+      test: ["CMD", "python", "smart_retail_healthcheck.py"]
+      interval: 30s
+      timeout: 15s
+      start_period: 30s
+      retries: 3
